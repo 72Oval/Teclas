@@ -1,0 +1,33 @@
+:root{--bg:#1b2a33;--panel:#243843;--ink:#f3f1e7;--brass:#d9b25f;--rh:#f0a93a;--lh:#47b8a8}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header,#bar,nav,#panel,.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+header,#bar,#panel{padding:6px 8px}
+header{border-bottom:2px solid var(--brass)}
+nav{flex:1}
+button,select,input,.file{font:inherit;color:var(--ink);background:var(--panel);border:1px solid #567080;border-radius:6px;min-height:40px;padding:4px 12px}
+input[type=range],input[type=checkbox]{padding:0;border:0;background:none;accent-color:var(--brass);vertical-align:middle}
+input[type=range]{width:110px}
+[aria-pressed=true]{background:var(--brass);color:#14222a}
+:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px #c0392b}
+#panel{background:var(--panel);max-height:24vh;overflow:auto}
+#panel button{background:var(--bg)}
+#panel button[aria-pressed=true]{background:var(--brass)}
+#beats i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#567080;margin:0 2px}
+#beats i.on{background:var(--brass)}
+#midi{margin-left:auto;font-size:13px}
+#stage{flex:1;min-height:200px;overflow-x:auto;overflow-y:hidden}
+#inner{height:100%;display:flex;flex-direction:column}
+#roll{flex:1;min-height:0;touch-action:pan-x;display:block}
+#keys{position:relative;height:clamp(110px,28vh,230px);flex:none;border-top:5px solid #8e2f2a;user-select:none}
+.key{position:absolute;top:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 0 6px;gap:3px;border:1px solid #333;border-radius:0 0 5px 5px;touch-action:none;min-height:0;color:#14222a;font-size:11px;font-weight:600}
+#keys .white{height:100%;background:#fbfaf4}
+#keys .black{height:62%;background:#171b1e;z-index:2;color:#fff}
+.key b{display:block;border-radius:9px;min-width:16px;text-align:center;color:#14222a}
+.key b.rh,#keys .key.rh{background:var(--rh)}
+.key b.lh,#keys .key.lh{background:var(--lh)}
+#keys .key.down{background:#6f9ee8;transform:translateY(2px)}
+@media (max-height:500px){header,#bar{padding:2px 6px}button,select{min-height:32px}#panel{max-height:20vh}#stage{min-height:150px}}
+@media (max-width:600px){#bar{max-height:26vh;overflow:auto}}
+@media (min-width:1600px){body{font-size:20px}}
